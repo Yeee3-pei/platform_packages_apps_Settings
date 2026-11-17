@@ -17,20 +17,9 @@
 package com.android.settings.biometrics.face;
 
 import android.app.settings.SettingsEnums;
-import android.content.Context;
 import android.graphics.Matrix;
 import android.graphics.SurfaceTexture;
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraCharacteristics;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CameraManager;
-import android.hardware.camera2.CaptureRequest;
-import android.hardware.camera2.params.StreamConfigurationMap;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
 import android.util.Size;
 import android.util.TypedValue;
 import android.view.Surface;
@@ -42,28 +31,20 @@ import com.android.settings.R;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 import com.android.settings.core.InstrumentedPreferenceFragment;
 
-import java.util.Arrays;
-
 /**
  * Fragment that contains the logic for showing and controlling the camera preview, circular
  * overlay, as well as the enrollment animations.
+ *
+ * The preview surface is handed to the vendor face HAL via
+ * {@link ParticleCollection.Listener#onPreviewSurfaceReady(Surface)}; the HAL owns the camera.
+ * Opening the camera here would evict the HAL's capture session (CameraService single-client).
  */
 public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         implements BiometricEnrollSidecar.Listener {
 
-    private static final String TAG = "FaceEnrollPreviewFragment";
+    // shortcut: fixed buffer size for the HAL preview stream; upgrade if preview aspect looks wrong
+    private Size mPreviewSize = new Size(1920, 1080);
 
-    private static final int MAX_PREVIEW_WIDTH = 1920;
-    private static final int MAX_PREVIEW_HEIGHT = 1080;
-
-    private Handler mHandler = new Handler(Looper.getMainLooper());
-    private CameraManager mCameraManager;
-    private String mCameraId;
-    private CameraDevice mCameraDevice;
-    private CaptureRequest.Builder mPreviewRequestBuilder;
-    private CameraCaptureSession mCaptureSession;
-    private CaptureRequest mPreviewRequest;
-    private Size mPreviewSize;
     private ParticleCollection.Listener mListener;
 
     // View used to contain the circular cutout and enrollment animation drawable
@@ -84,13 +65,21 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         }
     };
 
+    private void onSurfaceReady(SurfaceTexture surfaceTexture, int width, int height) {
+        surfaceTexture.setDefaultBufferSize(mPreviewSize.getWidth(), mPreviewSize.getHeight());
+        configureTransform(width, height);
+        if (mListener != null) {
+            mListener.onPreviewSurfaceReady(new Surface(surfaceTexture));
+        }
+    }
+
     private final TextureView.SurfaceTextureListener mSurfaceTextureListener =
             new TextureView.SurfaceTextureListener() {
 
         @Override
         public void onSurfaceTextureAvailable(
                 SurfaceTexture surfaceTexture, int width, int height) {
-            openCamera(width, height);
+            onSurfaceReady(surfaceTexture, width, height);
         }
 
         @Override
@@ -111,74 +100,6 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         }
     };
 
-    private final CameraDevice.StateCallback mCameraStateCallback =
-            new CameraDevice.StateCallback() {
-
-        @Override
-        public void onOpened(CameraDevice cameraDevice) {
-            mCameraDevice = cameraDevice;
-            try {
-                // Configure the size of default buffer
-                SurfaceTexture texture = mTextureView.getSurfaceTexture();
-                texture.setDefaultBufferSize(mPreviewSize.getWidth(), mPreviewSize.getHeight());
-
-                // This is the output Surface we need to start preview
-                Surface surface = new Surface(texture);
-
-                // Set up a CaptureRequest.Builder with the output Surface
-                mPreviewRequestBuilder =
-                        mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
-                mPreviewRequestBuilder.addTarget(surface);
-
-                // Create a CameraCaptureSession for camera preview
-                mCameraDevice.createCaptureSession(Arrays.asList(surface),
-                    new CameraCaptureSession.StateCallback() {
-
-                        @Override
-                        public void onConfigured(CameraCaptureSession cameraCaptureSession) {
-                            // The camera is already closed
-                            if (null == mCameraDevice) {
-                                return;
-                            }
-                            // When the session is ready, we start displaying the preview.
-                            mCaptureSession = cameraCaptureSession;
-                            try {
-                                // Auto focus should be continuous for camera preview.
-                                mPreviewRequestBuilder.set(CaptureRequest.CONTROL_AF_MODE,
-                                        CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
-
-                                // Finally, we start displaying the camera preview.
-                                mPreviewRequest = mPreviewRequestBuilder.build();
-                                mCaptureSession.setRepeatingRequest(mPreviewRequest,
-                                        null /* listener */, mHandler);
-                            } catch (CameraAccessException e) {
-                                Log.e(TAG, "Unable to access camera", e);
-                            }
-                        }
-
-                        @Override
-                        public void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-                            Log.e(TAG, "Unable to configure camera");
-                        }
-                    }, null /* handler */);
-            } catch (CameraAccessException e) {
-                e.printStackTrace();
-            }
-        }
-
-        @Override
-        public void onDisconnected(CameraDevice cameraDevice) {
-            cameraDevice.close();
-            mCameraDevice = null;
-        }
-
-        @Override
-        public void onError(CameraDevice cameraDevice, int error) {
-            cameraDevice.close();
-            mCameraDevice = null;
-        }
-    };
-
     @Override
     public int getMetricsCategory() {
         return SettingsEnums.FACE_ENROLL_PREVIEW;
@@ -195,8 +116,6 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
 
         mAnimationDrawable = new FaceEnrollAnimationDrawable(getContext(), mAnimationListener);
         mCircleView.setImageDrawable(mAnimationDrawable);
-
-        mCameraManager = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
     }
 
     @Override
@@ -204,20 +123,14 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         super.onResume();
 
         // When the screen is turned off and turned back on, the SurfaceTexture is already
-        // available, and "onSurfaceTextureAvailable" will not be called. In that case, we can open
-        // a camera and start preview from here (otherwise, we wait until the surface is ready in
-        // the SurfaceTextureListener).
+        // available, and "onSurfaceTextureAvailable" will not be called. Re-notify in that case;
+        // otherwise wait for the SurfaceTextureListener.
         if (mTextureView.isAvailable()) {
-            openCamera(mTextureView.getWidth(), mTextureView.getHeight());
+            onSurfaceReady(mTextureView.getSurfaceTexture(),
+                    mTextureView.getWidth(), mTextureView.getHeight());
         } else {
             mTextureView.setSurfaceTextureListener(mSurfaceTextureListener);
         }
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        closeCamera();
     }
 
     @Override
@@ -240,65 +153,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     }
 
     /**
-     * Sets up member variables related to camera.
-     */
-    private void setUpCameraOutputs() {
-        try {
-            for (String cameraId : mCameraManager.getCameraIdList()) {
-                CameraCharacteristics characteristics =
-                        mCameraManager.getCameraCharacteristics(cameraId);
-
-                // Find front facing camera
-                Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
-                if (facing == null || facing != CameraCharacteristics.LENS_FACING_FRONT) {
-                    continue;
-                }
-                mCameraId = cameraId;
-
-                // Get the stream configurations
-                StreamConfigurationMap map = characteristics.get(
-                        CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
-                mPreviewSize = chooseOptimalSize(map.getOutputSizes(SurfaceTexture.class));
-                break;
-            }
-        } catch (CameraAccessException e) {
-            Log.e(TAG, "Unable to access camera", e);
-        }
-    }
-
-    /**
-     * Opens the camera specified by mCameraId.
-     * @param width  The width of the texture view
-     * @param height The height of the texture view
-     */
-    private void openCamera(int width, int height) {
-        try {
-            setUpCameraOutputs();
-            mCameraManager.openCamera(mCameraId, mCameraStateCallback, mHandler);
-            configureTransform(width, height);
-        } catch (CameraAccessException e) {
-            Log.e(TAG, "Unable to open camera", e);
-        }
-    }
-
-    /**
-     * Chooses the optimal resolution for the camera to open.
-     */
-    private Size chooseOptimalSize(Size[] choices) {
-        for (int i = 0; i < choices.length; i++) {
-            if (choices[i].getHeight() == MAX_PREVIEW_HEIGHT
-                    && choices[i].getWidth() == MAX_PREVIEW_WIDTH) {
-                return choices[i];
-            }
-        }
-        Log.w(TAG, "Unable to find a good resolution");
-        return choices[0];
-    }
-
-    /**
      * Configures the necessary {@link android.graphics.Matrix} transformation to `mTextureView`.
-     * This method should be called after the camera preview size is determined in
-     * setUpCameraOutputs and also the size of `mTextureView` is fixed.
      *
      * @param viewWidth  The width of `mTextureView`
      * @param viewHeight The height of `mTextureView`
@@ -330,16 +185,5 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         transform.setScale(scaleX * scale.getFloat(), scaleY * scale.getFloat());
         transform.postTranslate(tx.getFloat(), ty.getFloat());
         mTextureView.setTransform(transform);
-    }
-
-    private void closeCamera() {
-        if (mCaptureSession != null) {
-            mCaptureSession.close();
-            mCaptureSession = null;
-        }
-        if (mCameraDevice != null) {
-            mCameraDevice.close();
-            mCameraDevice = null;
-        }
     }
 }

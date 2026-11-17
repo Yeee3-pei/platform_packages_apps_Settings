@@ -26,6 +26,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Surface;
 import android.view.View;
 import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
@@ -55,12 +56,22 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
     private TextView mErrorText;
     private Interpolator mLinearOutSlowInInterpolator;
     private FaceEnrollPreviewFragment mPreviewFragment;
+    private Surface mPreviewSurface;
 
     private ArrayList<Integer> mDisabledFeatures = new ArrayList<>();
     private ParticleCollection.Listener mListener = new ParticleCollection.Listener() {
         @Override
         public void onEnrolled() {
             FaceEnrollEnrolling.this.launchFinish(mToken);
+        }
+
+        @Override
+        public void onPreviewSurfaceReady(Surface surface) {
+            if (mPreviewSurface == null) {
+                mPreviewSurface = surface;
+                // The HAL owns the camera; only start enrollment once its preview target exists.
+                startEnrollment();
+            }
         }
     };
 
@@ -120,7 +131,18 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             mDisabledFeatures.add(FEATURE_REQUIRE_ATTENTION);
         }
 
-        startEnrollment();
+        // Add the preview fragment up front; enrollment itself starts from
+        // onPreviewSurfaceReady so the HAL gets a valid preview surface (camera is single-client).
+        mPreviewFragment = (FaceEnrollPreviewFragment) getSupportFragmentManager()
+                .findFragmentByTag(TAG_FACE_PREVIEW);
+        if (mPreviewFragment == null) {
+            mPreviewFragment = new FaceEnrollPreviewFragment();
+            getSupportFragmentManager().beginTransaction().add(mPreviewFragment, TAG_FACE_PREVIEW)
+                    .commitAllowingStateLoss();
+        }
+        mPreviewFragment.setListener(mListener);
+
+        // startEnrollment() deferred to onPreviewSurfaceReady below.
     }
 
     @Override
@@ -143,19 +165,6 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
     }
 
     @Override
-    protected void startEnrollmentInternal() {
-        super.startEnrollmentInternal();
-        mPreviewFragment = (FaceEnrollPreviewFragment) getSupportFragmentManager()
-                .findFragmentByTag(TAG_FACE_PREVIEW);
-        if (mPreviewFragment == null) {
-            mPreviewFragment = new FaceEnrollPreviewFragment();
-            getSupportFragmentManager().beginTransaction().add(mPreviewFragment, TAG_FACE_PREVIEW)
-                    .commitAllowingStateLoss();
-        }
-        mPreviewFragment.setListener(mListener);
-    }
-
-    @Override
     protected Intent getFinishIntent() {
         return new Intent(this, FaceEnrollFinish.class);
     }
@@ -167,7 +176,7 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             disabledFeatures[i] = mDisabledFeatures.get(i);
         }
 
-        return new FaceEnrollSidecar(disabledFeatures, getIntent());
+        return new FaceEnrollSidecar(disabledFeatures, getIntent(), mPreviewSurface);
     }
 
     @Override

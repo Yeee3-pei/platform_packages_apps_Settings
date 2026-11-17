@@ -53,6 +53,8 @@ public class ParticleCollection implements BiometricEnrollSidecar.Listener {
 
     public interface Listener {
         void onEnrolled();
+
+        default void onPreviewSurfaceReady(android.view.Surface surface) { }
     }
 
     private final AnimationParticle.Listener mParticleListener = new AnimationParticle.Listener() {
