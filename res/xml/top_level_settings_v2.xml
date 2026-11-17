@@ -74,6 +74,15 @@
             settings:highlightableMenuKey="@string/menu_key_notifications"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.customization.CustomizationHubFragment"
+            android:icon="@drawable/ic_color_and_motion"
+            android:key="top_level_customization"
+            android:summary="@string/customization_hub_summary"
+            android:order="-118"
+            android:title="@string/customization_hub_title"
+            settings:controller="com.android.settings.customization.CustomizationTopLevelPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.notification.SoundSettings"
             android:icon="@drawable/ic_volume_up_filled"
             android:key="top_level_sound"

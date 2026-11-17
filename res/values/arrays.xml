@@ -1647,4 +1647,60 @@
     <!-- Packages that will not show Display over other apps permission -->
     <string-array name="display_over_apps_permission_change_exempt">
     </string-array>
+
+    <!-- Heads-up notification timeout options (customization hub) -->
+    <string-array name="customization_zram_entries">
+        <item>@string/customization_zram_off</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+        <item>6 GB</item>
+    </string-array>
+    <string-array name="customization_zram_values" translatable="false">
+        <item>off</item>
+        <item>2G</item>
+        <item>4G</item>
+        <item>6G</item>
+    </string-array>
+    <string-array name="customization_heads_up_timeout_entries">
+        <item>1 秒</item>
+        <item>2 秒</item>
+        <item>3 秒</item>
+        <item>4 秒</item>
+        <item>5 秒</item>
+        <item>6 秒</item>
+        <item>7 秒</item>
+        <item>8 秒</item>
+        <item>9 秒</item>
+        <item>10 秒</item>
+    </string-array>
+    <string-array name="customization_heads_up_timeout_values" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="customization_qs_tile_layout_values_2_6" translatable="false">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="customization_qs_tile_layout_values_2_5" translatable="false">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="customization_qs_tile_layout_values_1_3" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

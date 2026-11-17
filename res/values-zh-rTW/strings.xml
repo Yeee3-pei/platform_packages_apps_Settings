@@ -5761,4 +5761,23 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"帳戶設定可能仍會篩除或模糊處理情色露骨結果"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"輸入監護 PIN 碼"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"<xliff:g id="FEATURE">%1$s</xliff:g>動畫"</string>
+
+    <!-- Customization hub -->
+    <string name="customization_hub_title">個人化</string>
+    <string name="sim_qs_tile_label">行動網路</string>
+    <string name="customization_status_bar_tuner_title">"狀態列調整"</string>
+    <string name="customization_status_bar_tuner_summary">"狀態列圖示、時鐘與網路流量設定"</string>
+    <string name="customization_heads_up_timeout_enabled_title">"自訂浮動通知顯示時間"</string>
+    <string name="customization_heads_up_timeout_enabled_summary">"關閉時使用系統預設時間"</string>
+    <string name="customization_heads_up_timeout_title">"浮動通知顯示時間"</string>
+    <string name="customization_lockscreen_charging_info_title">"鎖定畫面顯示充電功率"</string>
+    <string name="customization_qs_tile_layout_title">"圖塊大小"</string>
+    <string name="customization_hub_summary">"圖塊大小、狀態列、通知與鎖屏顯示"</string>
+    <string name="customization_qs_tile_layout_summary">"調整下拉選單方塊的大小"</string>
+    <string name="customization_qs_tile_layout_footer">"精簡面板（第一層下拉）列數不可大於完整面板列數。"</string>
+    <string name="customization_qs_tile_layout_columns_title">"磁貼欄數（直向）"</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">"磁貼欄數（橫向）"</string>
+    <string name="customization_qs_tile_layout_rows_title">"磁貼列數（直向）"</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">"磁貼列數（橫向）"</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">"快速 QS 列數（直向）"</string>
 </resources>
