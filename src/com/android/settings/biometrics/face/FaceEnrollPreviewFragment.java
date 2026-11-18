@@ -42,7 +42,7 @@ import com.android.settings.core.InstrumentedPreferenceFragment;
 public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         implements BiometricEnrollSidecar.Listener {
 
-    // shortcut: fixed buffer size for the HAL preview stream; upgrade if preview aspect looks wrong
+    // Fixed buffer size for the HAL preview stream
     private Size mPreviewSize = new Size(1920, 1080);
 
     private ParticleCollection.Listener mListener;
