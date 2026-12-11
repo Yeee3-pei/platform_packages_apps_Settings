@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"계정 설정으로 인해 선정적인 검색 결과가 필터링되거나 흐리게 처리될 수 있습니다"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"감독 PIN 입력"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"<xliff:g id="FEATURE">%1$s</xliff:g> 애니메이션"</string>
+    <string name="customization_hub_title">개인화</string>
+    <string name="customization_hub_summary">타일 크기, 상태 표시줄, 알림, 잠금 화면</string>
+    <string name="customization_status_bar_tuner_title">상태 표시줄 튜너</string>
+    <string name="customization_status_bar_tuner_summary">상태 표시줄 아이콘, 시계, 네트워크 트래픽</string>
+    <string name="customization_heads_up_timeout_enabled_title">팝업 알림 표시 시간 사용자 설정</string>
+    <string name="customization_heads_up_timeout_enabled_summary">꺼짐이면 시스템 기본값 사용</string>
+    <string name="customization_heads_up_timeout_title">팝업 알림 표시 시간</string>
+    <string name="customization_lockscreen_charging_info_title">잠금 화면에 충전 전력 표시</string>
+    <string name="customization_qs_tile_layout_title">타일 크기</string>
+    <string name="customization_qs_tile_layout_summary">빠른 설정 타일 크기 조정</string>
+    <string name="customization_zram_title">ZRAM 메모리 압축</string>
+    <string name="customization_zram_summary">메모리를 스왑 공간으로 압축; 재시작 후 적용</string>
+    <string name="customization_zram_off">끔</string>
+    <string name="customization_qs_tile_layout_columns_title">타일 열(세로)</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">타일 열(가로)</string>
+    <string name="customization_qs_tile_layout_rows_title">타일 행(세로)</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">타일 행(가로)</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">빠른 패널 행(세로)</string>
+    <string name="customization_qs_tile_layout_footer">빠른 패널(첫 번째 드래그다운)의 행 수는 전체 패널의 행 수를 초과할 수 없습니다.</string>
+    <string name="sim_qs_tile_label">모바일 네트워크</string>
+    <string name="customization_sec_1">1초</string>
+    <string name="customization_sec_2">2초</string>
+    <string name="customization_sec_3">3초</string>
+    <string name="customization_sec_4">4초</string>
+    <string name="customization_sec_5">5초</string>
+    <string name="customization_sec_6">6초</string>
+    <string name="customization_sec_7">7초</string>
+    <string name="customization_sec_8">8초</string>
+    <string name="customization_sec_9">9초</string>
+    <string name="customization_sec_10">10초</string>
 </resources>

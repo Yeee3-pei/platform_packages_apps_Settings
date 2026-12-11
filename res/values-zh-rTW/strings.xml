@@ -5780,4 +5780,17 @@
     <string name="customization_qs_tile_layout_rows_title">"磁貼列數（直向）"</string>
     <string name="customization_qs_tile_layout_rows_landscape_title">"磁貼列數（橫向）"</string>
     <string name="customization_qs_tile_layout_qqs_rows_title">"快速 QS 列數（直向）"</string>
+    <string name="customization_zram_title">ZRAM 記憶體壓縮</string>
+    <string name="customization_zram_summary">將記憶體壓縮為交換空間，重開機後生效</string>
+    <string name="customization_zram_off">關閉</string>
+    <string name="customization_sec_1">1 秒</string>
+    <string name="customization_sec_2">2 秒</string>
+    <string name="customization_sec_3">3 秒</string>
+    <string name="customization_sec_4">4 秒</string>
+    <string name="customization_sec_5">5 秒</string>
+    <string name="customization_sec_6">6 秒</string>
+    <string name="customization_sec_7">7 秒</string>
+    <string name="customization_sec_8">8 秒</string>
+    <string name="customization_sec_9">9 秒</string>
+    <string name="customization_sec_10">10 秒</string>
 </resources>

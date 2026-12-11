@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"Les paramètres de compte peuvent toujours filtrer ou flouter les résultats explicites"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"Saisir le code de supervision"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"Animation <xliff:g id="FEATURE">%1$s</xliff:g>"</string>
+    <string name="customization_hub_title">Personnalisation</string>
+    <string name="customization_hub_summary">Taille des vignettes, barre d\'état, notifications et écran de verrouillage</string>
+    <string name="customization_status_bar_tuner_title">Personnalisation de la barre d\'état</string>
+    <string name="customization_status_bar_tuner_summary">Icônes de la barre d\'état, horloge et trafic réseau</string>
+    <string name="customization_heads_up_timeout_enabled_title">Durée personnalisée des notifications contextuelles</string>
+    <string name="customization_heads_up_timeout_enabled_summary">Utilise la valeur par défaut du système lorsqu\'il est désactivé</string>
+    <string name="customization_heads_up_timeout_title">Durée de la notification contextuelle</string>
+    <string name="customization_lockscreen_charging_info_title">Afficher la puissance de charge sur l\'écran de verrouillage</string>
+    <string name="customization_qs_tile_layout_title">Taille des vignettes</string>
+    <string name="customization_qs_tile_layout_summary">Ajuster la taille des vignettes des réglages rapides</string>
+    <string name="customization_zram_title">Compression mémoire ZRAM</string>
+    <string name="customization_zram_summary">Compresse la mémoire comme espace d\'échange ; effectif après redémarrage</string>
+    <string name="customization_zram_off">Désactivé</string>
+    <string name="customization_qs_tile_layout_columns_title">Colonnes de vignettes (portrait)</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">Colonnes de vignettes (paysage)</string>
+    <string name="customization_qs_tile_layout_rows_title">Lignes de vignettes (portrait)</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">Lignes de vignettes (paysage)</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">Lignes du panneau rapide (portrait)</string>
+    <string name="customization_qs_tile_layout_footer">Les lignes du panneau rapide (premier glissement vers le bas) ne doivent pas dépasser celles du panneau complet.</string>
+    <string name="sim_qs_tile_label">Réseau mobile</string>
+    <string name="customization_sec_1">1 seconde</string>
+    <string name="customization_sec_2">2 secondes</string>
+    <string name="customization_sec_3">3 secondes</string>
+    <string name="customization_sec_4">4 secondes</string>
+    <string name="customization_sec_5">5 secondes</string>
+    <string name="customization_sec_6">6 secondes</string>
+    <string name="customization_sec_7">7 secondes</string>
+    <string name="customization_sec_8">8 secondes</string>
+    <string name="customization_sec_9">9 secondes</string>
+    <string name="customization_sec_10">10 secondes</string>
 </resources>

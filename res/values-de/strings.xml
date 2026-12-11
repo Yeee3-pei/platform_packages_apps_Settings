@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"Anstößige Ergebnisse können weiterhin über die Kontoeinstellungen herausgefiltert oder unkenntlich gemacht werden"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"PIN für die Elternaufsicht eingeben"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"Animation der Bedienungshilfe „<xliff:g id="FEATURE">%1$s</xliff:g>“"</string>
+    <string name="customization_hub_title">Personalisierung</string>
+    <string name="customization_hub_summary">Kachelgröße, Statusleiste, Benachrichtigungen und Sperrbildschirm</string>
+    <string name="customization_status_bar_tuner_title">Statusleisten-Optimierer</string>
+    <string name="customization_status_bar_tuner_summary">Statusleistensymbole, Uhr und Netzwerkdatenverkehr</string>
+    <string name="customization_heads_up_timeout_enabled_title">Eigene Dauer für Pop-up-Benachrichtigungen</string>
+    <string name="customization_heads_up_timeout_enabled_summary">Standard des Systems verwenden, wenn aus</string>
+    <string name="customization_heads_up_timeout_title">Dauer der Pop-up-Benachrichtigung</string>
+    <string name="customization_lockscreen_charging_info_title">Ladestromstärke auf dem Sperrbildschirm anzeigen</string>
+    <string name="customization_qs_tile_layout_title">Kachelgröße</string>
+    <string name="customization_qs_tile_layout_summary">Größe der Schnelleinstellungen-Kacheln anpassen</string>
+    <string name="customization_zram_title">ZRAM-Speicherkomprimierung</string>
+    <string name="customization_zram_summary">Komprimiert Speicher als Auslagerungsbereich; wird nach Neustart wirksam</string>
+    <string name="customization_zram_off">Aus</string>
+    <string name="customization_qs_tile_layout_columns_title">Kachelspalten (Hochformat)</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">Kachelspalten (Querformat)</string>
+    <string name="customization_qs_tile_layout_rows_title">Kachelreihen (Hochformat)</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">Kachelreihen (Querformat)</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">Reihen des Schnellpanels (Hochformat)</string>
+    <string name="customization_qs_tile_layout_footer">Die Anzahl der Reihen des Schnellpanels (erstes Wischen nach unten) darf die der vollständigen Leiste nicht überschreiten.</string>
+    <string name="sim_qs_tile_label">Mobilfunknetz</string>
+    <string name="customization_sec_1">1 Sekunde</string>
+    <string name="customization_sec_2">2 Sekunden</string>
+    <string name="customization_sec_3">3 Sekunden</string>
+    <string name="customization_sec_4">4 Sekunden</string>
+    <string name="customization_sec_5">5 Sekunden</string>
+    <string name="customization_sec_6">6 Sekunden</string>
+    <string name="customization_sec_7">7 Sekunden</string>
+    <string name="customization_sec_8">8 Sekunden</string>
+    <string name="customization_sec_9">9 Sekunden</string>
+    <string name="customization_sec_10">10 Sekunden</string>
 </resources>

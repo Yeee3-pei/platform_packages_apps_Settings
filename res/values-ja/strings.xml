@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"アカウント設定によって、引き続き、露骨な表現を含む検索結果が除外されたり、ぼかしが入ったりする場合があります"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"管理機能用の PIN を入力"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"<xliff:g id="FEATURE">%1$s</xliff:g> のアニメーション"</string>
+    <string name="customization_hub_title">個人設定</string>
+    <string name="customization_hub_summary">タイルサイズ、ステータスバー、通知、ロック画面</string>
+    <string name="customization_status_bar_tuner_title">ステータスバーチューナー</string>
+    <string name="customization_status_bar_tuner_summary">ステータスバーのアイコン、時計、ネットワークトラフィック</string>
+    <string name="customization_heads_up_timeout_enabled_title">ポップアップ通知の長さをカスタマイズ</string>
+    <string name="customization_heads_up_timeout_enabled_summary">オフの場合はシステムデフォルトを使用</string>
+    <string name="customization_heads_up_timeout_title">ポップアップ通知の表示時間</string>
+    <string name="customization_lockscreen_charging_info_title">ロック画面に充電電力を表示</string>
+    <string name="customization_qs_tile_layout_title">タイルサイズ</string>
+    <string name="customization_qs_tile_layout_summary">クイック設定タイルのサイズを調整</string>
+    <string name="customization_zram_title">ZRAM メモリ圧縮</string>
+    <string name="customization_zram_summary">メモリをスワップ領域として圧縮。再起動後に有効になります</string>
+    <string name="customization_zram_off">オフ</string>
+    <string name="customization_qs_tile_layout_columns_title">タイルの列数（縦）</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">タイルの列数（横）</string>
+    <string name="customization_qs_tile_layout_rows_title">タイルの行数（縦）</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">タイルの行数（横）</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">クイックパネルの行数（縦）</string>
+    <string name="customization_qs_tile_layout_footer">クイックパネル（1 回目のプルダウン）の行数は、フルパネルの行数以下にする必要があります。</string>
+    <string name="sim_qs_tile_label">モバイルネットワーク</string>
+    <string name="customization_sec_1">1 秒</string>
+    <string name="customization_sec_2">2 秒</string>
+    <string name="customization_sec_3">3 秒</string>
+    <string name="customization_sec_4">4 秒</string>
+    <string name="customization_sec_5">5 秒</string>
+    <string name="customization_sec_6">6 秒</string>
+    <string name="customization_sec_7">7 秒</string>
+    <string name="customization_sec_8">8 秒</string>
+    <string name="customization_sec_9">9 秒</string>
+    <string name="customization_sec_10">10 秒</string>
 </resources>

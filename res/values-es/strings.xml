@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"La configuración de la cuenta puede seguir excluyendo o desenfocando resultados con contenido explícito"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"Introduce el PIN de supervisión"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"Animación de <xliff:g id="FEATURE">%1$s</xliff:g>"</string>
+    <string name="customization_hub_title">Personalización</string>
+    <string name="customization_hub_summary">Tamaño de mosaicos, barra de estado, notificaciones y pantalla de bloqueo</string>
+    <string name="customization_status_bar_tuner_title">Ajustes de la barra de estado</string>
+    <string name="customization_status_bar_tuner_summary">Iconos de la barra de estado, reloj y tráfico de red</string>
+    <string name="customization_heads_up_timeout_enabled_title">Duración personalizada de notificaciones emergentes</string>
+    <string name="customization_heads_up_timeout_enabled_summary">Usa el valor predeterminado del sistema cuando está desactivado</string>
+    <string name="customization_heads_up_timeout_title">Duración de la notificación emergente</string>
+    <string name="customization_lockscreen_charging_info_title">Mostrar potencia de carga en la pantalla de bloqueo</string>
+    <string name="customization_qs_tile_layout_title">Tamaño de mosaico</string>
+    <string name="customization_qs_tile_layout_summary">Ajusta el tamaño de los mosaicos de ajustes rápidos</string>
+    <string name="customization_zram_title">Compresión de memoria ZRAM</string>
+    <string name="customization_zram_summary">Comprime la memoria como espacio de intercambio; se aplica tras reiniciar</string>
+    <string name="customization_zram_off">Desactivado</string>
+    <string name="customization_qs_tile_layout_columns_title">Columnas de mosaicos (vertical)</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">Columnas de mosaicos (horizontal)</string>
+    <string name="customization_qs_tile_layout_rows_title">Filas de mosaicos (vertical)</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">Filas de mosaicos (horizontal)</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">Filas del panel rápido (vertical)</string>
+    <string name="customization_qs_tile_layout_footer">Las filas del panel rápido (primer deslizamiento hacia abajo) no deben superar las del panel completo.</string>
+    <string name="sim_qs_tile_label">Red móvil</string>
+    <string name="customization_sec_1">1 segundo</string>
+    <string name="customization_sec_2">2 segundos</string>
+    <string name="customization_sec_3">3 segundos</string>
+    <string name="customization_sec_4">4 segundos</string>
+    <string name="customization_sec_5">5 segundos</string>
+    <string name="customization_sec_6">6 segundos</string>
+    <string name="customization_sec_7">7 segundos</string>
+    <string name="customization_sec_8">8 segundos</string>
+    <string name="customization_sec_9">9 segundos</string>
+    <string name="customization_sec_10">10 segundos</string>
 </resources>

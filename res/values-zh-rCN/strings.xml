@@ -5761,4 +5761,34 @@
     <string name="supervision_web_content_filters_search_filter_off_summary" msgid="3834238970190924433">"当前账号设置仍可能会使系统滤除或模糊处理含有露骨内容的搜索结果"</string>
     <string name="supervision_full_screen_pin_verification_title" msgid="78513043528333399">"输入监督 PIN 码"</string>
     <string name="accessibility_illustration_content_description" msgid="557376174860150903">"“<xliff:g id="FEATURE">%1$s</xliff:g>”动画"</string>
+    <string name="customization_hub_title">个性化</string>
+    <string name="customization_hub_summary">磁贴大小、状态栏、通知和锁定屏幕</string>
+    <string name="customization_status_bar_tuner_title">状态栏调节器</string>
+    <string name="customization_status_bar_tuner_summary">状态栏图标、时钟和网络流量</string>
+    <string name="customization_heads_up_timeout_enabled_title">自定义横幅持续时间</string>
+    <string name="customization_heads_up_timeout_enabled_summary">关闭时使用系统默认值</string>
+    <string name="customization_heads_up_timeout_title">横幅通知持续时间</string>
+    <string name="customization_lockscreen_charging_info_title">在锁定屏幕上显示充电功率</string>
+    <string name="customization_qs_tile_layout_title">磁贴大小</string>
+    <string name="customization_qs_tile_layout_summary">调整快捷设置磁贴的大小</string>
+    <string name="customization_zram_title">ZRAM 内存压缩</string>
+    <string name="customization_zram_summary">将内存压缩为交换空间；重启后生效</string>
+    <string name="customization_zram_off">关闭</string>
+    <string name="customization_qs_tile_layout_columns_title">磁贴列数（竖屏）</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">磁贴列数（横屏）</string>
+    <string name="customization_qs_tile_layout_rows_title">磁贴行数（竖屏）</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">磁贴行数（横屏）</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">快捷面板行数（竖屏）</string>
+    <string name="customization_qs_tile_layout_footer">快捷面板（第一次下拉）的行数不能超过完整面板的行数。</string>
+    <string name="sim_qs_tile_label">移动网络</string>
+    <string name="customization_sec_1">1 秒</string>
+    <string name="customization_sec_2">2 秒</string>
+    <string name="customization_sec_3">3 秒</string>
+    <string name="customization_sec_4">4 秒</string>
+    <string name="customization_sec_5">5 秒</string>
+    <string name="customization_sec_6">6 秒</string>
+    <string name="customization_sec_7">7 秒</string>
+    <string name="customization_sec_8">8 秒</string>
+    <string name="customization_sec_9">9 秒</string>
+    <string name="customization_sec_10">10 秒</string>
 </resources>
