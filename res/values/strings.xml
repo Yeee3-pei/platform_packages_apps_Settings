@@ -14401,28 +14401,38 @@ Data usage charges may apply.</string>
     <string name="accessibility_illustration_content_description"><xliff:g id="feature" example="Select to Speak">%1$s</xliff:g> animation</string>
 
     <!-- Customization hub (title kept in zh-TW by maintainer choice) -->
-    <string name="customization_hub_title">個人化</string>
+    <string name="customization_hub_title">Personalization</string>
     <string name="sim_qs_tile_label">Mobile network</string>
-    <string name="customization_hub_summary">圖塊大小、狀態列、通知與鎖屏顯示</string>
-    <string name="customization_status_bar_tuner_title">狀態列調整</string>
-    <string name="customization_status_bar_tuner_summary">狀態列圖示、時鐘與網路流量設定</string>
-    <string name="customization_heads_up_timeout_enabled_title">自訂浮動通知顯示時間</string>
-    <string name="customization_heads_up_timeout_enabled_summary">關閉時使用系統預設時間</string>
-    <string name="customization_heads_up_timeout_title">浮動通知顯示時間</string>
-    <string name="customization_lockscreen_charging_info_title">鎖定畫面顯示充電功率</string>
+    <string name="customization_hub_summary">Tile size, status bar, notifications and lockscreen</string>
+    <string name="customization_status_bar_tuner_title">Status bar tuner</string>
+    <string name="customization_status_bar_tuner_summary">Status bar icons, clock and network traffic</string>
+    <string name="customization_heads_up_timeout_enabled_title">Custom heads-up duration</string>
+    <string name="customization_heads_up_timeout_enabled_summary">Uses the system default when off</string>
+    <string name="customization_heads_up_timeout_title">Heads-up notification duration</string>
+    <string name="customization_lockscreen_charging_info_title">Show charging power on lockscreen</string>
 
     <!-- QS tile layout sub-page -->
-    <string name="customization_qs_tile_layout_title">圖塊大小</string>
-    <string name="customization_qs_tile_layout_summary">調整下拉選單方塊的大小</string>
+    <string name="customization_qs_tile_layout_title">Tile size</string>
+    <string name="customization_qs_tile_layout_summary">Adjust the size of quick settings tiles</string>
 
     <!-- ZRAM (customization hub) -->
-    <string name="customization_zram_title">ZRAM 記憶體壓縮</string>
-    <string name="customization_zram_summary">將記憶體壓縮為交換空間，重開機後生效</string>
-    <string name="customization_zram_off">關閉</string>
-    <string name="customization_qs_tile_layout_columns_title">圖塊欄數（直向）</string>
-    <string name="customization_qs_tile_layout_columns_landscape_title">圖塊欄數（橫向）</string>
-    <string name="customization_qs_tile_layout_rows_title">圖塊列數（直向）</string>
-    <string name="customization_qs_tile_layout_rows_landscape_title">圖塊列數（橫向）</string>
-    <string name="customization_qs_tile_layout_qqs_rows_title">精簡面板列數（直向）</string>
-    <string name="customization_qs_tile_layout_footer">精簡面板（第一層下拉）列數不可大於完整面板列數。</string>
+    <string name="customization_zram_title">ZRAM memory compression</string>
+    <string name="customization_zram_summary">Compress memory as swap space; takes effect after reboot</string>
+    <string name="customization_zram_off">Off</string>
+    <string name="customization_qs_tile_layout_columns_title">Tile columns (portrait)</string>
+    <string name="customization_qs_tile_layout_columns_landscape_title">Tile columns (landscape)</string>
+    <string name="customization_qs_tile_layout_rows_title">Tile rows (portrait)</string>
+    <string name="customization_qs_tile_layout_rows_landscape_title">Tile rows (landscape)</string>
+    <string name="customization_qs_tile_layout_qqs_rows_title">Quick panel rows (portrait)</string>
+    <string name="customization_qs_tile_layout_footer">Quick panel (first pull-down) rows must not exceed full panel rows.</string>
+    <string name="customization_sec_1">1 second</string>
+    <string name="customization_sec_2">2 seconds</string>
+    <string name="customization_sec_3">3 seconds</string>
+    <string name="customization_sec_4">4 seconds</string>
+    <string name="customization_sec_5">5 seconds</string>
+    <string name="customization_sec_6">6 seconds</string>
+    <string name="customization_sec_7">7 seconds</string>
+    <string name="customization_sec_8">8 seconds</string>
+    <string name="customization_sec_9">9 seconds</string>
+    <string name="customization_sec_10">10 seconds</string>
 </resources>

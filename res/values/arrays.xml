@@ -1662,16 +1662,16 @@
         <item>6G</item>
     </string-array>
     <string-array name="customization_heads_up_timeout_entries">
-        <item>1 秒</item>
-        <item>2 秒</item>
-        <item>3 秒</item>
-        <item>4 秒</item>
-        <item>5 秒</item>
-        <item>6 秒</item>
-        <item>7 秒</item>
-        <item>8 秒</item>
-        <item>9 秒</item>
-        <item>10 秒</item>
+        <item>@string/customization_sec_1</item>
+        <item>@string/customization_sec_2</item>
+        <item>@string/customization_sec_3</item>
+        <item>@string/customization_sec_4</item>
+        <item>@string/customization_sec_5</item>
+        <item>@string/customization_sec_6</item>
+        <item>@string/customization_sec_7</item>
+        <item>@string/customization_sec_8</item>
+        <item>@string/customization_sec_9</item>
+        <item>@string/customization_sec_10</item>
     </string-array>
     <string-array name="customization_heads_up_timeout_values" translatable="false">
         <item>1</item>
